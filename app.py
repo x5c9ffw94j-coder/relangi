@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+import os
 import random
 import sqlite3
 from datetime import datetime, timedelta
 from functools import wraps
 from pathlib import Path
 
+from dotenv import load_dotenv
 from flask import Flask, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -14,8 +16,10 @@ from werkzeug.security import check_password_hash, generate_password_hash
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE = BASE_DIR / "instance" / "relangi_rms.db"
 
+load_dotenv()
+
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "restaurant-relangi-dev"
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "restaurant-relangi-dev")
 app.config["GITHUB_URL"] = "https://github.com/premkumar/restaurant-management-system"
 
 ITEM_IMAGE_MAP = {
@@ -590,7 +594,6 @@ def init_db() -> None:
         """
     )
 
-    # Keep only the earliest copy of each menu item before enforcing uniqueness.
     db.execute(
         """
         DELETE FROM menu_items

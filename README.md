@@ -1,4 +1,4 @@
-# Restaurant Management System
+Restaurant Management System
 
 A complete restaurant management application built with Flask and SQLite.
 
@@ -12,17 +12,24 @@ A complete restaurant management application built with Flask and SQLite.
 
 ## Setup
 
-1.  **Install Dependencies**:
+1.  **Install Dependencies**
     ```bash
     pip install -r requirements.txt
     ```
 
-2.  **Run the Application**:
+2.  **Configure Environment Variables**
+    Copy the example file to create your local environment configuration.
+    ```bash
+    cp .env.example .env
+    ```
+    Then, open the `.env` file and set a secure `SECRET_KEY`.
+
+3.  **Run the Application**
     ```bash
     python app.py
     ```
 
-3.  **Access**:
+4.  **Access the Application**
     Open `http://127.0.0.1:5000` in your browser.
 
 ## Configuration
