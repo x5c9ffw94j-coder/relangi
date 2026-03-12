@@ -20,7 +20,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY", "restaurant-relangi-dev")
-app.config["GITHUB_URL"] = "https://github.com/premkumar/restaurant-management-system"
+app.config["GITHUB_URL"] = "https://github.com/x5c9ffw94j-coder/relangi"
 
 ITEM_IMAGE_MAP = {
     "Relangi Special Biryani": "https://images.unsplash.com/photo-1701579231349-d7459c40919d?auto=format&fit=crop&w=1200&q=80",
