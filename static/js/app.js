@@ -23,9 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const checkoutItemsNode = document.querySelector("[data-checkout-items]");
     const checkoutTotalNode = document.querySelector("[data-checkout-total]");
     const checkoutQuantityNode = document.querySelector("[data-checkout-quantity]");
-    const checkoutCartJson = document.querySelector("#checkout-cart-json");
-    const checkoutForm = document.querySelector("#checkout-form");
-    const menuSearchInput = document.querySelector("#menu-search");
+    const checkoutCartJson = document.getElementById("checkout-cart-json");
+    const checkoutForm = document.getElementById("checkout-form");
+    const menuSearchInput = document.getElementById("menu-search");
     const filterChips = document.querySelectorAll("[data-menu-filter]");
     const deliveryCards = document.querySelectorAll(".delivery-item-card");
 
