@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Menu | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="menu-hero-grid">
+    <article class="menu-hero-copy">
+        <p class="section-label">Full menu</p>
+        <h3>Dishes made for bold cravings and long conversations</h3>
+        <p class="menu-intro">Built like a delivery-app feed: ratings, tags, quick prep hints, and instant add-to-cart actions for every item.</p>
+        <div class="menu-search-shell">
+            <input id="menu-search" class="menu-search-input" type="search" placeholder="Search biryani, pizza, mocktails...">
+        </div>
+        <div class="menu-discovery-strip">
+            <button class="filter-chip active" type="button" data-menu-filter="all">All</button>
+            <button class="filter-chip" type="button" data-menu-filter="Signature Dishes">Signature</button>
+            <button class="filter-chip" type="button" data-menu-filter="Pizza">Pizza</button>
+            <button class="filter-chip" type="button" data-menu-filter="Mocktails">Mocktails</button>
+            <button class="filter-chip" type="button" data-menu-filter="Starters">Starters</button>
+        </div>
+    </article>
+    <article class="menu-hero-visual">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=80" alt="Restaurant Relangi signature spread" loading="lazy">
+    </article>
+</section>
+
+<section class="menu-layout">
+    <div class="menu-sections">
+        {% for category, items in grouped_menu.items() %}
+        <article class="menu-section-card">
+            <div class="section-heading">
+                <p class="section-label">{{ category }}</p>
+                <h4>{{ items|length }} selections</h4>
+            </div>
+            <div class="menu-list">
+                {% for item in items %}
+                <article class="delivery-item-card" data-category="{{ category }}" data-search="{{ (item.name ~ ' ' ~ item.description ~ ' ' ~ item.category ~ ' ' ~ item.cuisine)|lower }}">
+                    <div class="menu-item-main">
+                        <img class="menu-item-thumb" src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy">
+                        <div class="menu-item-copy">
+                            <div class="menu-item-topline">
+                                <span class="food-type-tag">{{ item.food_type }}</span>
+                                <span class="rating-pill">★ {{ "%.1f"|format(item.rating) }}</span>
+                                <span class="review-count">{{ item.reviews }} ratings</span>
+                            </div>
+                            <h5>{{ item.name }}</h5>
+                            <p class="menu-item-description">{{ item.description }}</p>
+                            <div class="offer-strip">
+                                <span>{{ item.offer_text }}</span>
+                                <span>{{ item.cuisine }}</span>
+                                <span>{{ item.spice_level }}</span>
+                                <span>{{ item.serves }}</span>
+                            </div>
+                            <div class="menu-item-meta-row">
+                                <span class="pill">{{ item.badge }}</span>
+                                <span>{{ item.prep_time }}</span>
+                                <span>{{ item.availability }}</span>
+                                {% if item.is_customizable %}
+                                <span>Customizable</span>
+                                {% endif %}
+                                {% if item.is_bestseller %}
+                                <span>Bestseller</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item-actions">
+                        <div class="price-stack">
+                            <strong>Rs. {{ "%.2f"|format(item.price) }}</strong>
+                            <span class="original-price">Rs. {{ "%.2f"|format(item.original_price) }}</span>
+                        </div>
+                        <button
+                            class="add-cart-btn"
+                            type="button"
+                            data-add-to-cart
+                            data-item-name="{{ item.name }}"
+                            data-item-price="{{ "%.2f"|format(item.price) }}"
+                            data-item-image="{{ item.image_url }}"
+                        >
+                            Add to cart
+                        </button>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <aside class="live-cart-panel" id="live-cart">
+        <div class="section-heading">
+            <p class="section-label">Live cart</p>
+            <h4>Your order updates instantly</h4>
+        </div>
+        <div class="cart-status" data-cart-status>Choose dishes to start your order.</div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-summary">
+            <div class="cart-summary-row">
+                <span>Items</span>
+                <strong data-cart-quantity>0</strong>
+            </div>
+            <div class="cart-summary-row total-row">
+                <span>Total</span>
+                <strong data-cart-total>Rs. 0.00</strong>
+            </div>
+        </div>
+        <div class="cart-actions">
+            <button class="cart-clear-btn" type="button" data-cart-clear>Clear cart</button>
+            <a class="checkout-link" href="{{ url_for('checkout') if current_user else url_for('login') }}" data-checkout-link>{% if current_user %}Proceed to payment{% else %}Login to checkout{% endif %}</a>
+        </div>
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <article class="auth-card">
+        <p class="section-label">Login</p>
+        <h3>Sign in to continue your order</h3>
+        <p class="auth-copy">Use your email and password, then confirm the demo OTP to complete authentication.</p>
+        <form class="auth-form" method="post">
+            <input type="email" name="email" placeholder="Email address" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login with OTP</button>
+        </form>
+        <p class="auth-alt">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+    </article>
+</section>
+{% endblock %}

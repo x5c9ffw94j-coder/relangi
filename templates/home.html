@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="experience-strip">
+    <article class="experience-card">
+        <span>Signature mood</span>
+        <strong>Coastal Andhra warmth</strong>
+    </article>
+    <article class="experience-card">
+        <span>Hours</span>
+        <strong>12:00 PM to 11:00 PM</strong>
+    </article>
+    <article class="experience-card">
+        <span>Location</span>
+        <strong>Vadodara, Gujarat</strong>
+    </article>
+    <article class="experience-card accent-card">
+        <span>Contact</span>
+        <strong>7993827644</strong>
+        <strong>8790227161</strong>
+    </article>
+</section>
+
+<section class="section-grid" id="about">
+    <article class="feature-panel">
+        <p class="section-label">Our story</p>
+        <h3><span class="brand-highlight">Relangi</span> is built for guests who want lively plates and generous hospitality.</h3>
+        <div class="story-points">
+            {% for point in story_points %}
+            <div class="story-point">{{ point }}</div>
+            {% endfor %}
+        </div>
+    </article>
+
+    <article class="feature-panel image-panel">
+        <p class="section-label">The room</p>
+        <div class="image-card">
+            <div class="image-overlay">
+                <span>Family tables, evening lights, rich spice aromas</span>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="section-stack" id="gallery">
+    <div class="section-heading">
+        <p class="section-label">Photo gallery</p>
+        <h3>Real food and dining visuals across the Relangi experience</h3>
+    </div>
+    <div class="gallery-grid">
+        {% for image in gallery_images %}
+        <article class="gallery-card">
+            <img class="gallery-image" src="{{ image.url }}" alt="{{ image.title }}" loading="lazy">
+            <div class="gallery-copy">
+                <h4>{{ image.title }}</h4>
+                <p>{{ image.caption }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-stack" id="specials">
+    <div class="section-heading">
+        <p class="section-label">Featured dishes</p>
+        <h3>Our most loved plates right now</h3>
+    </div>
+    <div class="dish-grid">
+        {% for item in featured_items %}
+        <article class="dish-card">
+            <img class="dish-card-image" src="{{ item.image_url }}" alt="{{ item.name }}" loading="lazy">
+            <div class="dish-card-topline">
+                <p class="dish-category">{{ item.category }}</p>
+                <span class="rating-pill">★ {{ "%.1f"|format(item.rating) }}</span>
+            </div>
+            <h4>{{ item.name }}</h4>
+            <p class="dish-description">{{ item.description }}</p>
+            <div class="dish-meta">
+                <span>Rs. {{ "%.2f"|format(item.price) }}</span>
+                <span class="pill">{{ item.badge }}</span>
+            </div>
+            <div class="dish-submeta">
+                <span>{{ item.food_type }}</span>
+                <span>{{ item.prep_time }}</span>
+                <span>{{ item.reviews }} reviews</span>
+            </div>
+            <button
+                class="add-cart-btn"
+                type="button"
+                data-add-to-cart
+                data-item-name="{{ item.name }}"
+                data-item-price="{{ "%.2f"|format(item.price) }}"
+                data-item-image="{{ item.image_url }}"
+            >
+                Add to cart
+            </button>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-stack" id="moments">
+    <div class="section-heading">
+        <p class="section-label">Restaurant feel</p>
+        <h3>A place built for flavor, comfort, and lingering conversations</h3>
+    </div>
+    <div class="moment-grid">
+        {% for moment in moments %}
+        <article class="moment-card">
+            <h4>{{ moment.title }}</h4>
+            <p>{{ moment.copy }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section-grid" id="menu-preview">
+    <article class="feature-panel">
+        <div class="section-heading">
+            <p class="section-label">Menu sections</p>
+            <h3>A spread designed for sharing, comfort, and celebration</h3>
+        </div>
+        <div class="category-grid">
+            {% for category in categories %}
+            <div class="category-card">
+                <h4>{{ category.category }}</h4>
+                <p>{{ category.item_count }} dishes on the current menu</p>
+            </div>
+            {% endfor %}
+        </div>
+        <a class="cta-link" href="{{ url_for('menu') }}">View full menu</a>
+    </article>
+
+    <article class="feature-panel" id="reviews">
+        <div class="section-heading">
+            <p class="section-label">Guest words</p>
+            <h3>What people remember after dinner</h3>
+        </div>
+        <div class="testimonial-stack">
+            {% for testimonial in testimonials %}
+            <blockquote class="testimonial-card">
+                <p>"{{ testimonial.quote }}"</p>
+                <footer>{{ testimonial.name }}</footer>
+            </blockquote>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+<section class="visit-panel" id="visit">
+    <article class="visit-copy">
+        <p class="section-label">Visit us</p>
+        <h3>Come for the biryani, stay for the warmth of the room.</h3>
+        <p><span class="brand-highlight brand-highlight-inline">Relangi</span> is designed as a welcoming dine-in space for families, friends, and celebratory meals. Walk in for lunch, settle in for dinner, or call ahead if you want to check availability.</p>
+        <div class="visit-points">
+            <div class="visit-item">
+                <span>Hours</span>
+                <strong>12:00 PM to 11:00 PM</strong>
+            </div>
+            <div class="visit-item">
+                <span>Address</span>
+                <strong>Vadodara, Gujarat</strong>
+            </div>
+            <div class="visit-item">
+                <span>Contact</span>
+                <strong>7993827644 / 8790227161</strong>
+            </div>
+        </div>
+    </article>
+    <article class="visit-map-card">
+        <p class="section-label">A quick note</p>
+        <h4>Walk-ins welcome</h4>
+        <p>Weekend evenings are usually the busiest, so calling before you arrive can help the team guide you better.</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Checkout | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="checkout-shell">
+    <article class="checkout-card">
+        <div class="section-heading">
+            <p class="section-label">Secure checkout</p>
+            <h3>Payment and order confirmation</h3>
+        </div>
+        <form class="checkout-form" method="post" id="checkout-form">
+            <div class="checkout-grid">
+                <input type="text" value="{{ current_user.full_name }}" disabled>
+                <input type="email" value="{{ current_user.email }}" disabled>
+                <select name="service_mode" required>
+                    <option value="">Choose service mode</option>
+                    <option>Dine-in</option>
+                    <option>Pickup</option>
+                    <option>Delivery</option>
+                </select>
+                <select name="payment_method" required>
+                    <option value="">Choose payment method</option>
+                    <option>UPI</option>
+                    <option>Card</option>
+                    <option>Cash at Counter</option>
+                </select>
+                <textarea name="note" placeholder="Notes for the kitchen or service team"></textarea>
+            </div>
+            <input type="hidden" name="cart_json" id="checkout-cart-json">
+            <button type="submit">Pay and place order</button>
+        </form>
+    </article>
+
+    <aside class="checkout-sidebar">
+        <article class="checkout-summary-card">
+            <p class="section-label">Realtime summary</p>
+            <h4>Your live cart</h4>
+            <div class="checkout-items" data-checkout-items></div>
+            <div class="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Items</span>
+                    <strong data-checkout-quantity>0</strong>
+                </div>
+                <div class="cart-summary-row total-row">
+                    <span>Total</span>
+                    <strong data-checkout-total>Rs. 0.00</strong>
+                </div>
+            </div>
+            <p class="auth-copy">This demo payment flow stores the order and payment in SQLite after OTP-authenticated login.</p>
+        </article>
+
+        <article class="checkout-summary-card">
+            <p class="section-label">Recent payments</p>
+            <h4>Latest activity</h4>
+            <div class="payment-history">
+                {% if recent_payments %}
+                    {% for payment in recent_payments %}
+                    <div class="payment-history-item">
+                        <strong>{{ payment.reference_code }}</strong>
+                        <span>{{ payment.payment_method }} • {{ payment.status }}</span>
+                        <span>Rs. {{ "%.2f"|format(payment.amount) }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="auth-copy">No payments yet. Your first successful checkout will appear here.</p>
+                {% endif %}
+            </div>
+        </article>
+    </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Billing | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="content-grid">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>Billing Summary</h3>
+            <p>Quick invoice-style view of all recorded orders</p>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Table</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                    <tr>
+                        <td>#{{ order.id }}</td>
+                        <td>{{ order.customer_name }}</td>
+                        <td>{{ order.table_no }}</td>
+                        <td>{{ order.status }}</td>
+                        <td>Rs. {{ "%.2f"|format(order.total) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel invoice-panel">
+        <div class="panel-head">
+            <h3>Today at a Glance</h3>
+            <p>Fast billing snapshot for Restaurant Relangi</p>
+        </div>
+        <div class="invoice-total">Rs. {{ "%.2f"|format(grand_total) }}</div>
+        <p class="subtle">This total is based on all currently stored orders in the starter database.</p>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Inventory | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="content-grid single-wide">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>Add Inventory Item</h3>
+            <p>Track ingredients before service gets impacted</p>
+        </div>
+        <form class="form-grid" method="post">
+            <input type="text" name="ingredient" placeholder="Ingredient name" required>
+            <input type="number" name="stock" placeholder="Current stock" required>
+            <input type="text" name="unit" placeholder="Unit (kg, pcs, ltr)" required>
+            <input type="number" name="reorder_level" placeholder="Reorder level" required>
+            <button type="submit">Save Stock</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>Inventory Overview</h3>
+            <p>Stock visibility across the kitchen</p>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ingredient</th>
+                        <th>Stock</th>
+                        <th>Unit</th>
+                        <th>Reorder Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr class="{% if item.stock <= item.reorder_level %}danger-row{% endif %}">
+                        <td>{{ item.ingredient }}</td>
+                        <td>{{ item.stock }}</td>
+                        <td>{{ item.unit }}</td>
+                        <td>{{ item.reorder_level }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Staff | Restaurant Relangi{% endblock %}
+{% block content %}
+<section class="content-grid single-wide">
+    <article class="panel">
+        <div class="panel-head">
+            <h3>Add Staff Member</h3>
+            <p>Manage roles and shifts from one place</p>
+        </div>
+        <form class="form-grid" method="post">
+            <input type="text" name="name" placeholder="Team member name" required>
+            <input type="text" name="role" placeholder="Role" required>
+            <input type="text" name="shift" placeholder="Shift" required>
+            <select name="status">
+                <option>On Duty</option>
+                <option>Off Duty</option>
+                <option>Leave</option>
+            </select>
+            <button type="submit">Add Staff</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <div class="panel-head">
+            <h3>Team Roster</h3>
+            <p>Who is managing the current service cycle</p>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Shift</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in staff_members %}
+                    <tr>
+                        <td>{{ member.name }}</td>
+                        <td>{{ member.role }}</td>
+                        <td>{{ member.shift }}</td>
+                        <td><span class="pill">{{ member.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}
