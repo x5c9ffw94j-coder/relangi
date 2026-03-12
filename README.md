@@ -38,4 +38,4 @@ The application is configured to run in debug mode by default. The database is a
 
 GitHub Repository
 
-You can view the source code at: https://github.com/premkumar/restaurant-management-system
+You can view the source code at: https://github.com/x5c9ffw94j-coder/relangi# relangi
