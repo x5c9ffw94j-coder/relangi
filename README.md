@@ -2,7 +2,7 @@ Restaurant Management System
 
 A complete restaurant management application built with Flask and SQLite.
 
-## Features
+Features
 
 *   **Menu Management**: Categorized menu with images and details.
 *   **Ordering System**: Cart, checkout, and order tracking.
@@ -10,7 +10,7 @@ A complete restaurant management application built with Flask and SQLite.
 *   **Authentication**: User signup and login with OTP verification.
 *   **Responsive UI**: Works on desktop and mobile devices.
 
-## Setup
+Setup
 
 1.  **Install Dependencies**
     ```bash
@@ -32,10 +32,10 @@ A complete restaurant management application built with Flask and SQLite.
 4.  **Access the Application**
     Open `http://127.0.0.1:5000` in your browser.
 
-## Configuration
+Configuration
 
 The application is configured to run in debug mode by default. The database is automatically initialized in the `instance/` folder.
 
-## GitHub Repository
+GitHub Repository
 
 You can view the source code at: https://github.com/premkumar/restaurant-management-system
